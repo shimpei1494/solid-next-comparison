@@ -1,0 +1,7 @@
+node_modules
+dist
+.next
+*.tsbuildinfo
+next-env.d.ts
+solid-env.d.ts
+.DS_Store

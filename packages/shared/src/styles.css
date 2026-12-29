@@ -1,0 +1,54 @@
+:root {
+  --accent: #2c4f7c;
+  --bg: #f6f7f9;
+  --card: #fff;
+  --text: #1c2430;
+  --muted: #64707f;
+  --line: #dde2e8;
+}
+body[data-app="solid"] { --accent: #2c5fa8; }
+body[data-app="next"] { --accent: #222; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 160px; }
+h1 { font-size: 1.4rem; margin: 0 0 16px; }
+h1 small { color: var(--accent); margin-left: 8px; font-size: 0.9rem; }
+button, input { font: inherit; }
+button {
+  border: 1px solid var(--line); border-radius: 8px; background: var(--card);
+  color: var(--text); padding: 6px 12px; cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+input[type="text"], input[type="search"] {
+  flex: 1; min-width: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--card); color: var(--text);
+}
+.controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 16px; }
+.bar { display: flex; gap: 8px; margin-bottom: 12px; }
+.bar button { flex: none; }
+.status { min-height: 1.6em; margin: 0 0 8px; color: var(--muted); font-size: 0.9rem; }
+.status.error { color: #b42318; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; transition: opacity 0.2s; }
+.list.pending { opacity: 0.5; }
+.row {
+  display: flex; gap: 12px; align-items: center; padding: 12px 16px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+}
+.row p { margin: 0; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.row small { color: var(--muted); display: block; }
+.vote { min-width: 76px; }
+.votes { display: inline-block; min-width: 2ch; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.empty { color: var(--muted); padding: 24px; text-align: center; }
+.hud {
+  position: fixed; right: 16px; bottom: 16px; width: 260px; padding: 12px;
+  background: #101722; color: #e8edf4; border-radius: 10px; font-size: 0.85rem;
+}
+.hud button { width: 100%; margin-top: 8px; }
+.hud-row { display: flex; justify-content: space-between; }
+.hud-row.component b { color: #fb923c; }
+.hud-row.binding b { color: #4ade80; }
